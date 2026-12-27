@@ -319,7 +319,10 @@
 				"userProperties": [],
 				"typeProperties": {
 					"method": "POST",
-					"url": "https://prod-17.northcentralus.logic.azure.com:443/workflows/a050c880153c468fa7a9cdaaf48f3ff4/triggers/When_an_HTTP_request_is_received/paths/invoke?api-version=2016-10-01&sp=%2Ftriggers%2FWhen_an_HTTP_request_is_received%2Frun&sv=1.0&sig=MXGLfOrKRKedypi6XV6-apoucNsw5BsJHib2AYJRDLI",
+					"url": {
+						"value": "@pipeline().parameters.alert_webhook_url",
+						"type": "Expression"
+					},
 					"body": {
 						"value": "{\n    \"pipeline_name\":\"@{pipeline().Pipeline}\",\n    \"pipeline_runid\":\"@{pipeline().RunId}\"\n}",
 						"type": "Expression"
@@ -339,6 +342,10 @@
 			},
 			"from_date": {
 				"type": "string"
+			},
+			"alert_webhook_url": {
+				"type": "string",
+				"defaultValue": "https://<your-logic-app-trigger-url>"
 			}
 		},
 		"variables": {

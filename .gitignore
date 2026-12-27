@@ -1,0 +1,22 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+local.settings.json
+
+# Build / Temp
+*.log
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
